@@ -1,13 +1,10 @@
 package com.example.mydatasiswa.repositori
 
 import android.app.Application
-import android.app.Service
-import com.example.mydatasiswa.apiservice.SerivceApiSiswa
+import com.example.mydatasiswa.apiservice.ServiceApiSiswa
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.OkHttpClient
-import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 
 interface ContainerApp {
@@ -28,8 +25,8 @@ class DefaultContainerApp : ContainerApp{
         )
         .build()
 
-    private val retrofitService : SerivceApiSiswa by lazy {
-        retrofit.create(SerivceApiSiswa::class.java)
+    private val retrofitService : ServiceApiSiswa by lazy {
+        retrofit.create(ServiceApiSiswa::class.java)
     }
 
     override val repositoryDataSiswa: RepositoryDataSiswa by lazy {
