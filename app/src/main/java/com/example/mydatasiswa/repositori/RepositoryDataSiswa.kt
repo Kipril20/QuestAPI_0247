@@ -1,7 +1,7 @@
 package com.example.mydatasiswa.repositori
 
 import com.example.mydatasiswa.modeldata.DataSiswa
-import com.example.mydatasiswa.apiservice.SerivceApiSiswa
+import com.example.mydatasiswa.apiservice.ServiceApiSiswa
 
 interface RepositoryDataSiswa {
     suspend fun getDataSiswa() : List<DataSiswa>
