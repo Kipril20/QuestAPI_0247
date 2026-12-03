@@ -7,6 +7,8 @@ import androidx.lifecycle.ViewModel
 import com.example.mydatasiswa.modeldata.DataSiswa
 import com.example.mydatasiswa.repositori.RepositoryDataSiswa
 import com.example.mydatasiswa.uicontroller.route.DestinasiDetail
+import okio.IOException
+import retrofit2.HttpException
 
 sealed interface StatusUIDetail {
     data class Success(val statusSiswa: DataSiswa) : StatusUIDetail
@@ -23,4 +25,21 @@ class DetailViewModel(savedStateHandle: SavedStateHandle,private val repositoryD
         getSatuSiswa()
     }
 }
+
+fun getSatuSiswa(){
+    viewModelScope.launch {
+        statusUIDetail = StatusUIDetail.Loading
+        statusUIDetail = try {
+            StatusUIDetail.Success(satusiswa = repositoryDataSiswa.getSatuSiswa(idSiswa))
+        }
+        catch (e: IOException){
+            StatusUIDetail.Error
+        }
+        catch (e: HttpException){
+            StatusUIDetail.Error
+        }
+    }
+}
+
+
 
