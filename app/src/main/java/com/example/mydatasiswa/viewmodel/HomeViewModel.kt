@@ -1,5 +1,6 @@
 package com.example.mydatasiswa.viewmodel
 
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -31,13 +32,15 @@ class HomeViewModel(private val repositoryDataSiswa:
         viewModelScope.launch {
             listSiswa = StatusUiSiswa.Loading
             listSiswa = try {
-                StatusUiSiswa.Success(repositoryDataSiswa.getDataSiswa
-                    ())
-            } catch (e:IOException){
+                StatusUiSiswa.Success(repositoryDataSiswa.getDataSiswa())
+            } catch (e: IOException){
+                Log.e("HomeViewModel", "IOException saat load siswa: ${e.message}", e)
                 StatusUiSiswa.Error
-            } catch (e:HttpException){
+            } catch (e: HttpException){
+                Log.e("HomeViewModel", "HttpException saat load siswa: ${e.message}", e)
                 StatusUiSiswa.Error
             } catch (e: Exception) {
+                Log.e("HomeViewModel", "Exception saat load siswa: ${e.message}", e)
                 StatusUiSiswa.Error
             }
         }
