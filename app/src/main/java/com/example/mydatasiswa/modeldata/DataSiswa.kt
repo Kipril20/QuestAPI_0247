@@ -1,7 +1,5 @@
 package com.example.mydatasiswa.modeldata
 
-import com.example.mydatasiswa.viewmodel.DetailSiswa
-import com.example.mydatasiswa.viewmodel.toDetailSiswa
 import kotlinx.serialization.Serializable
 
 @Serializable
