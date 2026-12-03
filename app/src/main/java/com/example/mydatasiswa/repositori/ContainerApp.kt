@@ -12,6 +12,8 @@ interface ContainerApp {
 }
 
 class DefaultContainerApp : ContainerApp{
+    // Port 8042 sesuai Listen 8042 di httpd.conf XAMPP
+    // (Jika HP fisik, ubah 10.0.2.2 jadi IP WiFi laptop, misal 192.168.x.x)
     private val baseurl = "http://10.0.2.2/umyTI/"
 
     private val retrofit : Retrofit = Retrofit.Builder()
