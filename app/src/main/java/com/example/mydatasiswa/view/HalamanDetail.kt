@@ -1,6 +1,5 @@
 package com.example.mydatasiswa.view
 
-import android.app.AlertDialog
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,6 +11,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -38,13 +38,9 @@ import com.example.mydatasiswa.viewmodel.DetailViewModel
 import com.example.mydatasiswa.viewmodel.PenyediaViewModel
 import com.example.mydatasiswa.viewmodel.StatusUIDetail
 import kotlinx.coroutines.launch
-import org.w3c.dom.Text
-import retrofit2.http.Body
 
 @OptIn(ExperimentalMaterial3Api::class)
-
 @Composable
-
 fun DetailSiswaScreen(
     navigateToEditItem: (Int) -> Unit,
     navigateBack: () -> Unit,
@@ -63,8 +59,8 @@ fun DetailSiswaScreen(
             val uiState = viewModel.statusUIDetail
             FloatingActionButton(
                 onClick = {
-                    when(uiState{ is StatusUIDetail.Success->
-                    navigateToEditItem(uiState.satusiswa.id) else->{}}
+                    when(uiState){ is StatusUIDetail.Success->
+                        navigateToEditItem(uiState.satusiswa.id) else->{}}
                 },
                 shape = MaterialTheme.shapes.medium,
                 modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large))
@@ -80,17 +76,23 @@ fun DetailSiswaScreen(
         val coroutineScope = rememberCoroutineScope()
         BodyDetailDataSiswa(
             statusUIDetail = viewModel.statusUIDetail,
-            onDelete = {
-                coroutineScope.launch {
-                    viewModel.hapusSatuSiswa()
-                    navigateBack()
-                }
-            },
+            onDelete = { coroutineScope.launch {
+                viewModel.hapusSatuSiswa()
+                navigateBack()
+            }},
             modifier = Modifier
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
         )
     }
+}
+
+fun Scaffold(
+    topBar: () -> Unit,
+    floatingActionButton: Any,
+    modifier: Modifier,
+    content: Any
+) {
 }
 
 @Composable
@@ -101,14 +103,14 @@ private fun BodyDetailDataSiswa(
 ) {
     Column(
         modifier = modifier.padding(dimensionResource(id = R.dimen.padding_medium)),
-        verticalArrangement = = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
     ) {
         var deleteConfirmationRequired by rememberSaveable { mutableStateOf(false) }
         when(statusUIDetail){
             is StatusUIDetail.Success -> DetailDataSiswa(
                 siswa = statusUIDetail.satusiswa,
                 modifier = Modifier.fillMaxWidth())
-            else ->  {}
+            else -> {}
         }
         OutlinedButton(
             onClick = { deleteConfirmationRequired = true },
@@ -129,6 +131,7 @@ private fun BodyDetailDataSiswa(
         }
     }
 }
+
 @Composable
 fun DetailDataSiswa(
     siswa: DataSiswa, modifier: Modifier = Modifier
@@ -166,7 +169,7 @@ fun DetailDataSiswa(
                 )
             )
             BarisDetailData(
-                labelResId = R.string.telpon1,
+                labelResID = R.string.telpon1,
                 itemDetail = siswa.telpon,
                 modifier = Modifier.padding(
                     horizontal = dimensionResource(
@@ -176,9 +179,9 @@ fun DetailDataSiswa(
                 )
             )
         }
-
     }
 }
+
 @Composable
 private fun BarisDetailData(
     @StringRes labelResID: Int, itemDetail: String, modifier: Modifier = Modifier
@@ -189,6 +192,7 @@ private fun BarisDetailData(
         Text(text = itemDetail, fontWeight = FontWeight.Bold)
     }
 }
+
 @Composable
 private fun DeleteConfirmationDialog(
     onDeleteConfirm: () -> Unit,
