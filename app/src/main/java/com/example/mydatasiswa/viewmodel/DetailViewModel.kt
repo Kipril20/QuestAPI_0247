@@ -1,6 +1,7 @@
 @file:OptIn(InternalSerializationApi::class)
 package com.example.mydatasiswa.viewmodel
 
+import android.annotation.SuppressLint
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -9,6 +10,7 @@ import com.example.mydatasiswa.repositori.RepositoryDataSiswa
 import com.example.mydatasiswa.uicontroller.route.DestinasiDetail
 import okio.IOException
 import retrofit2.HttpException
+import retrofit2.Response
 
 sealed interface StatusUIDetail {
     data class Success(val statusSiswa: DataSiswa) : StatusUIDetail
@@ -41,5 +43,14 @@ fun getSatuSiswa(){
     }
 }
 
+@SuppressLint("SuspiciousIndentation")
+suspend fun hapusSatuSiswa() {
+    val resp: Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
 
+    if (resp.isSuccessful) {
+        println("Sukses Hapus Data : ${resp.message()}")
+    } else {
+        println("Gagal Hapus Data : ${resp.errorBody()}")
+    }
+}
 
